@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 30px;
+        }
+
+        .container{
+            width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2{
+            text-align: center;
+        }
+
+        input{
+            width: 70%;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button{
+            padding: 10px 15px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background-color: darkgreen;
+        }
+
+        table{
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td{
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th{
+            background-color: #ddd;
+        }
+
+        .delete-btn{
+            background-color: red;
+        }
+
+        .delete-btn:hover{
+            background-color: darkred;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Student Management System</h2>
+
+    <input type="text" id="studentName" placeholder="Enter Student Name">
+    <button id="addBtn">Add Student</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Sr. No.</th>
+                <th>Student Name</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentTableBody">
+        </tbody>
+    </table>
+
+</div>
+
+<script>
+
+    // Empty array of objects
+    let students = [];
+
+    // Add Student Event Listener
+    document.getElementById("addBtn").addEventListener("click", function(){
+
+        let name = document.getElementById("studentName").value;
+
+        if(name === ""){
+            alert("Please Enter Student Name");
+            return;
+        }
+
+        // Create object
+        let student = {
+            id: Date.now(),
+            name: name
+        };
+
+        // Store in array
+        students.push(student);
+
+        // Update table
+        displayStudents();
+
+        // Clear input field
+        document.getElementById("studentName").value = "";
+    });
+
+    // Display Function
+    function displayStudents(){
+
+        let tableBody = document.getElementById("studentTableBody");
+
+        tableBody.innerHTML = "";
+
+        students.forEach(function(student, index){
+
+            tableBody.innerHTML += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${student.name}</td>
+                    <td>
+                        <button class="delete-btn"
+                        onclick="deleteStudent(${student.id})">
+                        Delete
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    // Delete Function
+    function deleteStudent(id){
+
+        students = students.filter(function(student){
+            return student.id !== id;
+        });
+
+        displayStudents();
+    }
+
+</script>
+
+</body>
+</html>
